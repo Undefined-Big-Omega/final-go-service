@@ -1,0 +1,123 @@
+{
+  "uid": "stream-anomalies",
+  "title": "Аномалии потока",
+  "schemaVersion": 41,
+  "tags": [
+    "go-stream-analytics"
+  ],
+  "timezone": "utc",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "refresh": "10s",
+  "editable": true,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Аномалии за минуту",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "stream-prometheus"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "stream-prometheus"
+          },
+          "expr": "sum(rate(stream_anomalies_total[1m])) * 60",
+          "legendFormat": "Скорость за минуту",
+          "range": true
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "stream-prometheus"
+          },
+          "expr": "vector(5)",
+          "legendFormat": "Порог",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Доля аномальных событий",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "stream-prometheus"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "stream-prometheus"
+          },
+          "expr": "sum(rate(stream_anomalies_total[1m])) / clamp_min(sum(rate(stream_events_processed_total[1m])), 0.000001)",
+          "legendFormat": "Доля",
+          "range": true
+        }
+      ]
+    }
+  ]
+}

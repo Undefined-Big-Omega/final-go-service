@@ -1,0 +1,33 @@
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 149764  499.230061/s
+    checks_succeeded...: 100.00% 149764 out of 149764
+    checks_failed......: 0.00%   0 out of 149764
+
+    ✓ HTTP 200 and expected cache mode
+
+    CUSTOM
+    cache_hits.....................: 0      0/s
+    successful_requests............: 149764 499.230061/s
+
+    HTTP
+    http_req_duration..............: avg=3.66ms min=0.86ms med=1.43ms p(95)=4.92ms p(99)=37.67ms max=936.33ms
+      { expected_response:true }...: avg=3.66ms min=0.86ms med=1.43ms p(95)=4.92ms p(99)=37.67ms max=936.33ms
+    http_req_failed................: 0.00%  0 out of 149764
+    http_reqs......................: 149764 499.230061/s
+
+    EXECUTION
+    dropped_iterations.............: 236    0.786693/s
+    iteration_duration.............: avg=3.84ms min=0.90ms med=1.61ms p(95)=5.21ms p(99)=37.83ms max=941.01ms
+    iterations.....................: 149764 499.230061/s
+    vus............................: 2      min=0           max=177
+    vus_max........................: 211    min=63          max=211
+
+    NETWORK
+    data_received..................: 81 MB  269 kB/s
+    data_sent......................: 33 MB  110 kB/s
+
+
+

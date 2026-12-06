@@ -1,0 +1,35 @@
+time="2026-12-06T11:07:27+03:00" level=warning msg="There were unknown fields in the options exported in the script" error="json: unknown field \"noUsageReport\""
+time="2026-12-06T11:08:28+03:00" level=warning msg="Insufficient VUs, reached 100 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=requests
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 32369   497.989833/s
+    checks_succeeded...: 100.00% 32369 out of 32369
+    checks_failed......: 0.00%   0 out of 32369
+
+    ✓ HTTP 200 and expected cache mode
+
+    CUSTOM
+    cache_hits.....................: 0      0/s
+    successful_requests............: 32369  497.989833/s
+
+    HTTP
+    http_req_duration..............: avg=4.40ms min=0.85ms med=1.46ms p(95)=8.66ms p(99)=76.39ms max=416.54ms
+      { expected_response:true }...: avg=4.40ms min=0.85ms med=1.46ms p(95)=8.66ms p(99)=76.39ms max=416.54ms
+    http_req_failed................: 0.00%  0 out of 32369
+    http_reqs......................: 32369  497.989833/s
+
+    EXECUTION
+    dropped_iterations.............: 132    2.030791/s
+    iteration_duration.............: avg=4.59ms min=0.92ms med=1.65ms p(95)=8.94ms p(99)=76.68ms max=416.65ms
+    iterations.....................: 32369  497.989833/s
+    vus............................: 4      min=1          max=4  
+    vus_max........................: 100    min=25         max=100
+
+    NETWORK
+    data_received..................: 17 MB  268 kB/s
+    data_sent......................: 7.1 MB 109 kB/s
+
+
+

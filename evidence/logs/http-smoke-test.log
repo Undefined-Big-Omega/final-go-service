@@ -1,0 +1,3 @@
+GET /analyze HTTP 200, cache hit, window size 50
+GET /analyze?cache=off HTTP 200, JSON byte-for-byte identical
+POST /metrics with CPU above 100: HTTP 400

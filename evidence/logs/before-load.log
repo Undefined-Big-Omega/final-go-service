@@ -1,0 +1,9 @@
+NAME                                                      REFERENCE                        TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-stream-analytics   Deployment/go-stream-analytics   cpu: 8%/70%   2         5         2          4m37s
+
+NAME                                            READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-stream-analytics             2/2     2            2           4m37s
+deployment.apps/grafana                         1/1     1            1           2m52s
+deployment.apps/prometheus-kube-state-metrics   1/1     1            1           4m57s
+deployment.apps/prometheus-server               1/1     1            1           4m57s
+deployment.apps/redis-master                    1/1     1            1           4m56s

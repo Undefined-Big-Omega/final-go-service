@@ -1,0 +1,32 @@
+NAME                                            READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS                                             IMAGES                                                                                                 SELECTOR
+deployment.apps/go-stream-analytics             2/2     2            2           22m   go-stream-analytics                                    go-stream-analytics:1.0.0                                                                              app.kubernetes.io/name=go-stream-analytics
+deployment.apps/grafana                         1/1     1            1           20m   grafana                                                grafana/grafana:12.3.2                                                                                 app.kubernetes.io/name=grafana
+deployment.apps/prometheus-kube-state-metrics   1/1     1            1           23m   kube-state-metrics                                     registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0                                          app.kubernetes.io/instance=prometheus,app.kubernetes.io/name=kube-state-metrics
+deployment.apps/prometheus-server               1/1     1            1           23m   prometheus-server-configmap-reload,prometheus-server   quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2,quay.io/prometheus/prometheus:v3.16.0   app.kubernetes.io/component=server,app.kubernetes.io/instance=prometheus,app.kubernetes.io/name=prometheus
+deployment.apps/redis-master                    1/1     1            1           23m   redis                                                  docker.io/bitnamilegacy/redis:8.2.1-debian-12-r0                                                       app.kubernetes.io/component=master,app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+
+NAME                                       TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/go-stream-analytics                ClusterIP   10.106.109.32    <none>        8080/TCP   22m   app.kubernetes.io/name=go-stream-analytics
+service/go-stream-analytics-monitoring     ClusterIP   None             <none>        8080/TCP   22m   app.kubernetes.io/name=go-stream-analytics
+service/grafana                            ClusterIP   10.97.42.78      <none>        3000/TCP   20m   app.kubernetes.io/name=grafana
+service/prometheus-alertmanager            ClusterIP   10.110.82.91     <none>        9093/TCP   23m   app.kubernetes.io/instance=prometheus,app.kubernetes.io/name=alertmanager
+service/prometheus-alertmanager-headless   ClusterIP   None             <none>        9093/TCP   23m   app.kubernetes.io/instance=prometheus,app.kubernetes.io/name=alertmanager
+service/prometheus-kube-state-metrics      ClusterIP   10.100.193.171   <none>        8080/TCP   23m   app.kubernetes.io/instance=prometheus,app.kubernetes.io/name=kube-state-metrics
+service/prometheus-server                  ClusterIP   10.107.36.77     <none>        80/TCP     23m   app.kubernetes.io/component=server,app.kubernetes.io/instance=prometheus,app.kubernetes.io/name=prometheus
+service/redis-headless                     ClusterIP   None             <none>        6379/TCP   23m   app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+service/redis-master                       ClusterIP   10.104.199.103   <none>        6379/TCP   23m   app.kubernetes.io/component=master,app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+
+NAME                                                      REFERENCE                        TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-stream-analytics   Deployment/go-stream-analytics   cpu: 4%/70%   2         5         2          22m
+
+NAME                                            CLASS   HOSTS   ADDRESS        PORTS   AGE
+ingress.networking.k8s.io/go-stream-analytics   nginx   *       192.168.67.2   80      22m
+
+NAME                                                 READY   STATUS    RESTARTS      AGE     IP            NODE                  NOMINATED NODE   READINESS GATES
+pod/go-stream-analytics-76d4b98dcd-2f4hn             1/1     Running   0             9m16s   10.244.0.28   go-stream-analytics   <none>           <none>
+pod/go-stream-analytics-76d4b98dcd-cxmg8             1/1     Running   0             9m15s   10.244.0.30   go-stream-analytics   <none>           <none>
+pod/grafana-64c477c99b-psg8f                         1/1     Running   0             20m     10.244.0.14   go-stream-analytics   <none>           <none>
+pod/prometheus-alertmanager-0                        2/2     Running   0             23m     10.244.0.9    go-stream-analytics   <none>           <none>
+pod/prometheus-kube-state-metrics-674c5d9995-xb7gk   1/1     Running   0             23m     10.244.0.8    go-stream-analytics   <none>           <none>
+pod/prometheus-server-7bb95d7b9c-nxnsl               2/2     Running   5 (20m ago)   23m     10.244.0.7    go-stream-analytics   <none>           <none>
+pod/redis-master-59859589b4-ppxk9                    1/1     Running   0             23m     10.244.0.10   go-stream-analytics   <none>           <none>

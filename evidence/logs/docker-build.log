@@ -1,0 +1,52 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 416B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.26.2-alpine3.23
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 109B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 21.42kB done
+#4 DONE 0.0s
+
+#5 [build 1/7] FROM docker.io/library/golang:1.26.2-alpine3.23@sha256:f85330846cde1e57ca9ec309382da3b8e6ae3ab943d2739500e08c86393a21b1
+#5 resolve docker.io/library/golang:1.26.2-alpine3.23@sha256:f85330846cde1e57ca9ec309382da3b8e6ae3ab943d2739500e08c86393a21b1 done
+#5 DONE 0.1s
+
+#6 [build 2/7] WORKDIR /src
+#6 DONE 0.0s
+
+#7 [build 3/7] COPY go.mod go.sum ./
+#7 DONE 0.0s
+
+#8 [build 4/7] RUN go mod download
+#8 DONE 2.4s
+
+#9 [build 5/7] COPY cmd/ cmd/
+#9 DONE 0.0s
+
+#10 [build 6/7] COPY internal/ internal/
+#10 DONE 0.0s
+
+#11 [build 7/7] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /go-stream-analytics ./cmd/go-stream-analytics
+#11 DONE 14.3s
+
+#12 [stage-1 1/1] COPY --from=build /go-stream-analytics /go-stream-analytics
+#12 DONE 0.0s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 0.5s done
+#13 exporting manifest sha256:281978a78aa754c6d62cb691be2bbdbb5c926903390bd626c43fe7254f8a6dc1 done
+#13 exporting config sha256:6d00279e393f8982d6900bfa8e4492e568f59cdd9c0be8cfc22a65a9144338d0 done
+#13 exporting attestation manifest sha256:ed5c0115164c22787950b121a5bb5ddfcae4a4d6532baf25138b90a806c22429 done
+#13 exporting manifest list sha256:7593ba70eda48ff750e5f82099984a5421fc84c2c05af422c1081c068709caba done
+#13 naming to docker.io/library/go-stream-analytics:1.0.0 done
+#13 unpacking to docker.io/library/go-stream-analytics:1.0.0 0.1s done
+#13 DONE 0.6s

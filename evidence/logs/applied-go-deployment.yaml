@@ -1,0 +1,116 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "4"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"go-stream-analytics","namespace":"go-stream-analytics"},"spec":{"selector":{"matchLabels":{"app.kubernetes.io/name":"go-stream-analytics"}},"template":{"metadata":{"labels":{"app.kubernetes.io/name":"go-stream-analytics"}},"spec":{"automountServiceAccountToken":false,"containers":[{"env":[{"name":"REDIS_PASSWORD","valueFrom":{"secretKeyRef":{"key":"redis-password","name":"redis-authentication"}}}],"envFrom":[{"configMapRef":{"name":"go-stream-analytics"}}],"image":"go-stream-analytics:1.0.0","imagePullPolicy":"IfNotPresent","livenessProbe":{"httpGet":{"path":"/healthz","port":"http"},"periodSeconds":10},"name":"go-stream-analytics","ports":[{"containerPort":8080,"name":"http"}],"readinessProbe":{"httpGet":{"path":"/readyz","port":"http"},"periodSeconds":2},"resources":{"limits":{"cpu":"750m","memory":"128Mi"},"requests":{"cpu":"72m","memory":"32Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true}}],"securityContext":{"runAsNonRoot":true,"seccompProfile":{"type":"RuntimeDefault"}},"topologySpreadConstraints":[{"labelSelector":{"matchLabels":{"app.kubernetes.io/name":"go-stream-analytics"}},"maxSkew":1,"topologyKey":"kubernetes.io/hostname","whenUnsatisfiable":"ScheduleAnyway"}]}}}}
+  creationTimestamp: "2026-12-06T08:06:28Z"
+  generation: 12
+  name: go-stream-analytics
+  namespace: go-stream-analytics
+  resourceVersion: "3096"
+  uid: 20eb2005-4ae4-4378-9bed-c1a473cf9cd1
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 4
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: go-stream-analytics
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: go-stream-analytics
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: redis-password
+              name: redis-authentication
+        envFrom:
+        - configMapRef:
+            name: go-stream-analytics
+        image: go-stream-analytics:1.0.0
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: http
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: go-stream-analytics
+        ports:
+        - containerPort: 8080
+          name: http
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: http
+            scheme: HTTP
+          periodSeconds: 2
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 750m
+            memory: 128Mi
+          requests:
+            cpu: 72m
+            memory: 32Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      topologySpreadConstraints:
+      - labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: go-stream-analytics
+        maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+status:
+  availableReplicas: 4
+  conditions:
+  - lastTransitionTime: "2026-12-06T08:06:28Z"
+    lastUpdateTime: "2026-12-06T08:19:57Z"
+    message: ReplicaSet "go-stream-analytics-76d4b98dcd" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  - lastTransitionTime: "2026-12-06T08:22:00Z"
+    lastUpdateTime: "2026-12-06T08:22:00Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  observedGeneration: 12
+  readyReplicas: 4
+  replicas: 4
+  terminatingReplicas: 0
+  updatedReplicas: 4

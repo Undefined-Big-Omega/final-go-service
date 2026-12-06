@@ -1,0 +1,22 @@
+Go source and test line counts
+      97 cmd/go-stream-analytics/main.go
+      98 internal/analytics/analytics.go
+      89 internal/analytics/analytics_test.go
+     216 internal/service/http.go
+     115 internal/service/redis.go
+     615 total
+
+Image and runtime
+linux/arm64 image=go-stream-analytics:1.0.0 bytes=5041023
+go-stream-analytics
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+
+Helm releases
+NAME      	NAMESPACE          	REVISION	UPDATED                             	STATUS  	CHART            	APP VERSION
+prometheus	go-stream-analytics	2       	2026-12-06 11:10:11.350981 +0300 MSK	deployed	prometheus-31.0.0	v3.16.0    
+redis     	go-stream-analytics	1       	2026-12-06 11:06:08.967583 +0300 MSK	deployed	redis-22.0.7     	8.2.1      

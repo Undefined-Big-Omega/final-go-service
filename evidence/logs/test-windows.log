@@ -1,0 +1,20 @@
+2026-12-06T08:11:05Z load-500 start
+2026-12-06T08:16:05Z load-500 end exit=0
+2026-12-06T08:16:05Z load-1200 start
+2026-12-06T08:16:55Z load-1200 end exit=0
+2026-12-06T08:16:57Z read-bypass-1 start
+2026-12-06T08:17:12Z read-bypass-1 end exit=0
+2026-12-06T08:17:12Z read-cache-1 start
+2026-12-06T08:17:27Z read-cache-1 end exit=0
+2026-12-06T08:17:27Z read-cache-2 start
+2026-12-06T08:17:42Z read-cache-2 end exit=0
+2026-12-06T08:17:42Z read-bypass-2 start
+2026-12-06T08:17:57Z read-bypass-2 end exit=0
+2026-12-06T08:17:57Z read-bypass-3 start
+2026-12-06T08:18:12Z read-bypass-3 end exit=0
+2026-12-06T08:18:12Z read-cache-3 start
+2026-12-06T08:18:27Z read-cache-3 end exit=0
+2026-12-06T08:18:30Z load-pprof start
+2026-12-06T08:18:55Z load-pprof end exit=0
+2026-12-06T08:21:02Z load-500-calibrated start
+2026-12-06T08:26:03Z load-500-calibrated end exit=0

@@ -1,0 +1,14 @@
+?   	example.com/go-stream-analytics/cmd/go-stream-analytics	[no test files]
+=== RUN   TestPriorWindowAndStrictThreshold
+--- PASS: TestPriorWindowAndStrictThreshold (0.00s)
+=== RUN   TestSyntheticStream
+Synthetic events: 5000 (50 warm-up)
+Confusion matrix: TP=70 TN=4880 FP=0 FN=0
+Detection accuracy: 100.00% | Recall: 100.00%
+False positive rate: 0.00%
+Forecast within 15%: 100.00% (4880 of 4880 normal events)
+Forecast WAPE on normal events: 2.15%
+--- PASS: TestSyntheticStream (0.03s)
+PASS
+ok  	example.com/go-stream-analytics/internal/analytics	1.473s
+?   	example.com/go-stream-analytics/internal/service	[no test files]

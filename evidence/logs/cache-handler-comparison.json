@@ -1,0 +1,218 @@
+{
+  "read-bypass-1": {
+    "handler_average_ms": 0.19542568596186663,
+    "estimated_requests": 5000.200120008005,
+    "query_time_unix": 1796545030.0,
+    "window_seconds": 10,
+    "prometheus_sum": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1796545030,
+              "0.9771675383991723"
+            ]
+          }
+        ]
+      }
+    },
+    "prometheus_count": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1796545030,
+              "5000.200120008005"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "read-cache-1": {
+    "handler_average_ms": 0.19107216706595634,
+    "estimated_requests": 4996.200040008001,
+    "query_time_unix": 1796545045.0,
+    "window_seconds": 10,
+    "prometheus_sum": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1796545045,
+              "0.9546347687393466"
+            ]
+          }
+        ]
+      }
+    },
+    "prometheus_count": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1796545045,
+              "4996.200040008001"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "read-cache-2": {
+    "handler_average_ms": 0.13148618566496212,
+    "estimated_requests": 4998.399439583901,
+    "query_time_unix": 1796545060.0,
+    "window_seconds": 10,
+    "prometheus_sum": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1796545060,
+              "0.6572204767407713"
+            ]
+          }
+        ]
+      }
+    },
+    "prometheus_count": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1796545060,
+              "4998.399439583901"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "read-bypass-2": {
+    "handler_average_ms": 0.254835360113033,
+    "estimated_requests": 4995.999839872013,
+    "query_time_unix": 1796545075.0,
+    "window_seconds": 10,
+    "prometheus_sum": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1796545075,
+              "1.2731574183184393"
+            ]
+          }
+        ]
+      }
+    },
+    "prometheus_count": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1796545075,
+              "4995.999839872013"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "read-bypass-3": {
+    "handler_average_ms": 0.19927197370756972,
+    "estimated_requests": 4999.8008398320335,
+    "query_time_unix": 1796545090.0,
+    "window_seconds": 10,
+    "prometheus_sum": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1796545090,
+              "0.996320181498094"
+            ]
+          }
+        ]
+      }
+    },
+    "prometheus_count": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1796545090,
+              "4999.8008398320335"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "read-cache-3": {
+    "handler_average_ms": 0.1386852236267848,
+    "estimated_requests": 5002.400160064026,
+    "query_time_unix": 1796545105.0,
+    "window_seconds": 10,
+    "prometheus_sum": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1796545105,
+              "0.6937589848691434"
+            ]
+          }
+        ]
+      }
+    },
+    "prometheus_count": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1796545105,
+              "5002.400160064026"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

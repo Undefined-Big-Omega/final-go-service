@@ -1,0 +1,23 @@
+Profiled pod: go-stream-analytics-7c9bb6d7f4-5n5l6
+File: go-stream-analytics
+Build ID: 09857e14edd1edf606c07d68a9a495493ddfd733
+Type: cpu
+Time: 2026-12-06 11:18:32 MSK
+Duration: 18s, Total samples = 600ms ( 3.33%)
+Showing nodes accounting for 410ms, 68.33% of 600ms total
+Showing top 14 nodes out of 200
+      flat  flat%   sum%        cum   cum%
+     170ms 28.33% 28.33%      170ms 28.33%  internal/runtime/syscall/linux.Syscall6
+      70ms 11.67% 40.00%       70ms 11.67%  runtime.futex
+      30ms  5.00% 45.00%       30ms  5.00%  runtime.memclrNoHeapPointers
+      20ms  3.33% 48.33%       20ms  3.33%  internal/strconv.fmtF
+      20ms  3.33% 51.67%       50ms  8.33%  runtime.mallocgcSmallScanNoHeader
+      20ms  3.33% 55.00%       20ms  3.33%  runtime.write1
+      10ms  1.67% 56.67%       10ms  1.67%  aeshashbody
+      10ms  1.67% 58.33%       30ms  5.00%  encoding/json.(*encodeState).marshal
+      10ms  1.67% 60.00%       10ms  1.67%  encoding/json.checkValid
+      10ms  1.67% 61.67%      110ms 18.33%  github.com/redis/go-redis/v9.(*Script).EvalSha
+      10ms  1.67% 63.33%      100ms 16.67%  github.com/redis/go-redis/v9.(*baseClient).process
+      10ms  1.67% 65.00%       10ms  1.67%  internal/runtime/atomic.(*Bool).Load
+      10ms  1.67% 66.67%       10ms  1.67%  internal/runtime/maps.(*ctrlGroup).setEmpty
+      10ms  1.67% 68.33%       50ms  8.33%  net.(*conn).Read

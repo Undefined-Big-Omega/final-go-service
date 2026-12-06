@@ -1,0 +1,126 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: go-stream-analytics
+data:
+  HTTP_ADDRESS: ":8080"
+  PROFILE_ADDRESS: "127.0.0.1:6060"
+  REDIS_ADDRESS: "redis-master:6379"
+  ANALYTICS_WORKERS: "4"
+  ANALYTICS_QUEUE_SIZE: "256"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: go-stream-analytics
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: go-stream-analytics
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: go-stream-analytics
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: go-stream-analytics
+      containers:
+        - name: go-stream-analytics
+          image: go-stream-analytics:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: go-stream-analytics
+          env:
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: redis-authentication
+                  key: redis-password
+          resources:
+            requests:
+              cpu: 72m
+              memory: 32Mi
+            limits:
+              cpu: 750m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: go-stream-analytics
+spec:
+  selector:
+    app.kubernetes.io/name: go-stream-analytics
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: go-stream-analytics-monitoring
+spec:
+  clusterIP: None
+  selector:
+    app.kubernetes.io/name: go-stream-analytics
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: go-stream-analytics
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: go-stream-analytics
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+  behavior:
+    scaleUp:
+      policies:
+        - type: Pods
+          value: 2
+          periodSeconds: 60
+    scaleDown:
+      stabilizationWindowSeconds: 60

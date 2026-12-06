@@ -1,0 +1,44 @@
+server:
+  retention: 1d
+  persistentVolume:
+    enabled: false
+  global:
+    scrape_interval: 5s
+    scrape_timeout: 4s
+    evaluation_interval: 10s
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: "1"
+      memory: 512Mi
+alertmanager:
+  enabled: true
+  persistence:
+    enabled: false
+kube-state-metrics:
+  enabled: true
+prometheus-node-exporter:
+  enabled: false
+prometheus-pushgateway:
+  enabled: false
+extraScrapeConfigs: |
+  - job_name: go-stream-analytics
+    dns_sd_configs:
+      - names:
+          - go-stream-analytics-monitoring.go-stream-analytics.svc.cluster.local
+        type: A
+        port: 8080
+        refresh_interval: 5s
+serverFiles:
+  alerting_rules.yml:
+    groups:
+      - name: go-stream-analytics
+        rules:
+          - alert: TooManyStreamAnomalies
+            expr: sum(rate(stream_anomalies_total[1m])) * 60 > 5
+            labels:
+              severity: warning
+            annotations:
+              summary: "More than five stream anomalies per minute"

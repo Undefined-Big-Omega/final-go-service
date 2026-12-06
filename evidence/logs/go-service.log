@@ -1,0 +1,4 @@
+[pod/go-stream-analytics-7c9bb6d7f4-5n5l6/go-stream-analytics] {"time":"2026-12-06T08:11:59.373253638Z","level":"INFO","msg":"HTTP server listening","address":":8080","redis":"redis-master:6379","workers":4}
+[pod/go-stream-analytics-7c9bb6d7f4-dj8jd/go-stream-analytics] {"time":"2026-12-06T08:11:59.37323618Z","level":"INFO","msg":"HTTP server listening","address":":8080","redis":"redis-master:6379","workers":4}
+[pod/go-stream-analytics-7c9bb6d7f4-qz8p8/go-stream-analytics] {"time":"2026-12-06T08:08:41.20780913Z","level":"INFO","msg":"HTTP server listening","address":":8080","redis":"redis-master:6379","workers":4}
+[pod/go-stream-analytics-7c9bb6d7f4-xgn26/go-stream-analytics] {"time":"2026-12-06T08:08:42.427180172Z","level":"INFO","msg":"HTTP server listening","address":":8080","redis":"redis-master:6379","workers":4}
